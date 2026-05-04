@@ -1,12 +1,15 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 
-import Layout from "./components/Layout";
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
+import Layout from "./layouts/Layout";
+import AuthLayout from "./layouts/AuthLayout";
+import HomePage from "./pages/LandingPages/HomePage";
+import AboutPage from "./pages/LandingPages/AboutPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import ArticleListPage from "./pages/ArticleListPage"; // The full list
-import ArticlePage from "./pages/ArticlePage"; // The individual view
+import ArticleListPage from "./pages/LandingPages/ArticleListPage";
+import ArticlePage from "./pages/LandingPages/ArticlePage";
+import SignInPage from "./pages/AuthPages/SignInPage";
+import SignUpPage from "./pages/AuthPages/SignUpPage";
 
 const routes = [
   {
@@ -24,11 +27,26 @@ const routes = [
       },
       {
         path: "article",
-        element: <ArticleListPage />, // This shows your editing experience + list
+        element: <ArticleListPage />,
       },
       {
         path: "article/:name",
-        element: <ArticlePage />, // This shows the dynamic content
+        element: <ArticlePage />,
+      },
+    ],
+  },
+  {
+    path: "auth",
+    element: <AuthLayout />,
+    errorElement: <NotFoundPage />,
+    children: [
+      {
+        path: "signin",
+        element: <SignInPage />,
+      },
+      {
+        path: "signup",
+        element: <SignUpPage />,
       },
     ],
   },

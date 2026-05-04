@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
+
 
 const links = [
   { label: "Home", to: "/" },
@@ -50,6 +51,13 @@ const Navbar = () => {
               {link.label}
             </NavLink>
           ))}
+          <div className="w-px h-6 bg-zinc-800 mx-1" />
+          <Link
+            to="/auth/signin"
+            className="rounded-full bg-zinc-100 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-950 transition-all hover:bg-zinc-200"
+          >
+            Sign In
+          </Link>
         </nav>
       </div>
     </header>

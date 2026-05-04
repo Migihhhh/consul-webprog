@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import articles from "../assets/styles/article-content";
+import articles from "../../assets/styles/article-content";
 
 const ArticleListPage = () => {
   return (
