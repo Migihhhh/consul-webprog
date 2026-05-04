@@ -1,10 +1,18 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "../../components/Button";
 
 const inputClasses =
   "mt-2 w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 outline-none transition-all placeholder:text-zinc-600 focus:border-zinc-500 focus:bg-zinc-800 focus:ring-1 focus:ring-zinc-500";
 
 const SignInPage = () => {
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Normally you'd handle authentication here
+    navigate("/dashboard");
+  };
+
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
       <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-zinc-500 mb-2">
@@ -17,7 +25,7 @@ const SignInPage = () => {
         Access your dashboard and continue crafting your cinematic stories.
       </p>
 
-      <form className="mt-10 space-y-6">
+      <form className="mt-10 space-y-6" onSubmit={handleSubmit}>
         <div>
           <label htmlFor="signin-email" className="text-xs font-bold uppercase tracking-widest text-zinc-500">
             Email Address
